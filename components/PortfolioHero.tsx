@@ -13,7 +13,7 @@ const PortfolioHero: React.FC = () => {
             <img 
               src="https://static.readdy.ai/image/e25d4cf578f9c7a69d53d8a9ee88053c/2719e300455031194b2219b704b055b2.png" 
               alt="Ashish Kumar"
-              className="w-48 h-48 rounded-full mx-auto mb-6 border-4 border-white/30 shadow-lg"
+              className="w-64 h-64 rounded-full mx-auto mb-6 border-4 border-white/30 shadow-lg"
             />
           </div>
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
@@ -45,13 +45,13 @@ const PortfolioHero: React.FC = () => {
         </div>
         
         <div className="mt-12 flex justify-center space-x-6">
-          <a href="https://github.com/ashishkumar0407" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
+          <a href="https://github.com/ashishkumar0407" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
             <i className="ri-github-fill text-white text-xl" />
           </a>
-          <a href="https://linkedin.com/in/ashish-kumar-406245237" target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
+          <a href="https://linkedin.com/in/ashish-kumar-406245237" target="_blank" rel="noopener noreferrer" aria-label="Visit my LinkedIn profile" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
             <i className="ri-linkedin-fill text-white text-xl" />
           </a>
-          <a href="mailto:ashish@example.com" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
+          <a href="mailto:ashish@example.com" aria-label="Send me an email" className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full transition-all duration-300 cursor-pointer">
             <i className="ri-mail-fill text-white text-xl" />
           </a>
         </div>

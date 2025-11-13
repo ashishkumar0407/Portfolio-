@@ -6,26 +6,39 @@ import React from 'react';
 const PortfolioSkills: React.FC = () => {
   const programmingLanguages = [
     { name: 'Python', level: 90, icon: 'ri-code-line' },
+    { name: 'JavaScript', level: 85, icon: 'ri-javascript-line' },
+    { name: 'HTML', level: 90, icon: 'ri-html5-line' },
+    { name: 'CSS', level: 90, icon: 'ri-css3-line' },
     { name: 'Dart', level: 85, icon: 'ri-flutter-line' },
     { name: 'C++', level: 80, icon: 'ri-code-s-slash-line' },
-    { name: 'JavaScript', level: 85, icon: 'ri-javascript-line' },
-    { name: 'SQL', level: 75, icon: 'ri-database-2-line' },
-    { name: 'HTML/CSS', level: 90, icon: 'ri-html5-line' }
+    { name: 'SQL', level: 75, icon: 'ri-database-2-line' }
   ];
 
   const technologies = [
+    { name: 'Bootstrap', level: 85, icon: 'ri-bootstrap-line' },
+    { name: 'React.js', level: 85, icon: 'ri-reactjs-line' },
+    { name: 'Django', level: 80, icon: 'ri-code-box-line' },
     { name: 'Flutter', level: 90, icon: 'ri-flutter-line' },
-    { name: 'React', level: 85, icon: 'ri-reactjs-line' },
+    { name: 'MongoDB', level: 75, icon: 'ri-database-line' },
     { name: 'Firebase', level: 80, icon: 'ri-fire-line' },
     { name: 'Node.js', level: 75, icon: 'ri-nodejs-line' },
-    { name: 'OpenCV', level: 80, icon: 'ri-eye-line' },
-    { name: 'MediaPipe', level: 75, icon: 'ri-video-line' },
-    { name: 'Qiskit', level: 60, icon: 'ri-atom-line' },
-    { name: 'MySQL', level: 75, icon: 'ri-database-line' }
+    { name: 'MySQL', level: 75, icon: 'ri-database-2-line' }
   ];
 
   const tools = [
-    'Git & GitHub', 'Google Sheets API', 'Outlook API', 'VS Code', 'Canva', 'ChatGPT', 'Figma', 'REST APIs'
+    'Git & GitHub', 'VS Code', 'Agentic AI Systems', 'Workflow Automation (n8n)', 'Google Sheets API', 'Outlook API', 'Canva', 'ChatGPT', 'Figma', 'REST APIs'
+  ];
+
+  const softSkills = [
+    { name: 'Negotiation', icon: 'ri-hand-coin-line' },
+    { name: 'Communication', icon: 'ri-chat-3-line' },
+    { name: 'Team Collaboration', icon: 'ri-team-line' },
+    { name: 'Time Management', icon: 'ri-time-line' },
+    { name: 'Leadership', icon: 'ri-user-star-line' }
+  ];
+
+  const operatingSystems = [
+    { name: 'Unix/Linux Environments', icon: 'ri-terminal-box-line' }
   ];
 
   const domains = [
@@ -167,6 +180,46 @@ const PortfolioSkills: React.FC = () => {
                   ML Intern
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8 mt-8">
+          <div className="bg-white/20 backdrop-blur-md rounded-3xl p-8 border border-white/30">
+            <h3 className="text-2xl font-bold text-white mb-8 flex items-center">
+              <div className="w-8 h-8 flex items-center justify-center mr-3">
+                <i className="ri-user-heart-line text-white text-xl" />
+              </div>
+              Soft Skills
+            </h3>
+            <div className="grid grid-cols-1 gap-4">
+              {softSkills.map((skill, index) => (
+                <div key={index} className="flex items-center p-3 bg-white/10 rounded-xl">
+                  <div className="w-8 h-8 flex items-center justify-center mr-3 bg-white/20 rounded-lg">
+                    <i className={`${skill.icon} text-white text-sm`} />
+                  </div>
+                  <span className="text-white/90 text-sm font-medium">{skill.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white/20 backdrop-blur-md rounded-3xl p-8 border border-white/30">
+            <h3 className="text-2xl font-bold text-white mb-8 flex items-center">
+              <div className="w-8 h-8 flex items-center justify-center mr-3">
+                <i className="ri-terminal-box-line text-white text-xl" />
+              </div>
+              Operating Systems
+            </h3>
+            <div className="grid grid-cols-1 gap-4">
+              {operatingSystems.map((os, index) => (
+                <div key={index} className="flex items-center p-3 bg-white/10 rounded-xl">
+                  <div className="w-8 h-8 flex items-center justify-center mr-3 bg-white/20 rounded-lg">
+                    <i className={`${os.icon} text-white text-sm`} />
+                  </div>
+                  <span className="text-white/90 text-sm font-medium">{os.name}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>

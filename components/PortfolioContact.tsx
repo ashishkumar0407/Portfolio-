@@ -1,7 +1,8 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import emailjs from '@emailjs/browser';
 
 const PortfolioContact: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -12,6 +13,12 @@ const PortfolioContact: React.FC = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
+  const [messageType, setMessageType] = useState<'success' | 'error'>('success');
+
+  // Initialize EmailJS
+  useEffect(() => {
+    emailjs.init('gJTg8mwJSy3XhA99b');
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
@@ -23,13 +30,35 @@ const PortfolioContact: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setSubmitMessage('');
     
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitMessage('Thank you for your message! I\'ll get back to you soon.');
+    try {
+      // EmailJS credentials
+      const serviceId = 'service_z4hznpr';
+      const templateId = 'template_cptsw56';
+      
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        email: 'ashishkumarthakur909@gmail.com', // This matches {{email}} in your template
+        reply_to: formData.email
+      };
+
+      const response = await emailjs.send(serviceId, templateId, templateParams);
+      console.log('Email sent successfully:', response);
+      
+      setMessageType('success');
+      setSubmitMessage('✅ Thank you! Your message has been sent successfully. I\'ll get back to you soon!');
       setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 1000);
+    } catch (error: any) {
+      console.error('Email sending failed:', error);
+      setMessageType('error');
+      setSubmitMessage(`❌ Oops! Something went wrong: ${error?.text || 'Please try again or email me directly at ashishkumarthakur909@gmail.com'}`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -173,7 +202,11 @@ const PortfolioContact: React.FC = () => {
             </form>
             
             {submitMessage && (
-              <div className="mt-4 p-3 bg-green-500/20 border border-green-500/30 rounded-xl text-green-100 text-sm">
+              <div className={`mt-4 p-4 rounded-xl text-sm border ${
+                messageType === 'success' 
+                  ? 'bg-green-500/20 border-green-500/30 text-green-100' 
+                  : 'bg-red-500/20 border-red-500/30 text-red-100'
+              }`}>
                 {submitMessage}
               </div>
             )}
